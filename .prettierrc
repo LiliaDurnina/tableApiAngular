@@ -1,6 +1,9 @@
 {
-  "printWidth": 100,
+  "printWidth": 130,
   "singleQuote": true,
+  "semi":true,  
+  "tabWidth": 2,
+  "trailingComma": "all",
   "overrides": [
     {
       "files": "*.html",

@@ -5,8 +5,8 @@ import { UsersArray } from '../../../types';
   providedIn: 'root',
 })
 export class UserState {
-    
   loading = signal(false);
   error = signal<string | null>(null);
   users = signal<UsersArray>([]);
+  page = signal<number>(1);
 }

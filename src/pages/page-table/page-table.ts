@@ -1,12 +1,14 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { usersDataApi } from '../../data';
 import { IndexDbService, UserState } from '../../entities/user';
+import { LoadMoreButton } from '../../features/load-more-button/load-more-button';
 import { SearchLabel } from '../../features/serach-label/ui/search-label';
 import { SearchPanel } from '../../widgets/search-panel/search-panel';
+import { TableContent } from '../../widgets/table-content/table-content';
 
 @Component({
   selector: 'app-page-table',
-  imports: [SearchPanel, SearchLabel],
+  imports: [SearchPanel, SearchLabel, TableContent, LoadMoreButton],
   templateUrl: './page-table.html',
   styleUrl: './page-table.scss',
 })
@@ -23,7 +25,7 @@ export class PageTable implements OnInit {
       await this.dbService.add('users', usersDataApi);
       const usersFromDb = await this.dbService.getPage('users', {});
       this.userState.users.set(usersFromDb);
-      console.log(this.userState.users());
+      this.userState.page.update((value) => value + 1);
     } catch {
       this.userState.error.set('Не удалось загрузить пользователей');
     } finally {

@@ -1,0 +1,23 @@
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.thead {
+  background-color: #fbfbfb;
+}
+
+th,
+td {
+  border: 1px solid #231d28;
+  padding: 8px 12px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-align: center;
+}

@@ -1,0 +1,13 @@
+@for (person of filteredUsers(); track person.login.uuid) {
+<tr>
+    <td>{{ person.name.first }} {{ person.name.last }}</td>
+    <td>
+        <img [src]="person.picture.medium" alt="фото" />
+    </td>
+    <td>{{ person.location.city }}</td>
+    <td>{{ person.location.state }} {{ person.location.city }}</td>
+    <td>{{ person.email }}</td>
+    <td>{{ person.phone }}</td>
+    <td>{{ formatDate(person.registered.date) }}</td>
+</tr>
+}

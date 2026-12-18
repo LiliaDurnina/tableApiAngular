@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { UsersArray } from '../../types';
+import { ApiInfo, UsersArray } from '../../../types';
 
 @Injectable({
   providedIn: 'root',
@@ -75,6 +75,53 @@ export class IndexDbService {
 
         getRequest.onsuccess = () => {
           resolve(getRequest.result);
+        };
+      };
+    });
+  }
+  getPage(storeName: string, { page = 1, countUsers = 5 }: ApiInfo): Promise<UsersArray> {
+    return new Promise((resolve, reject) => {
+      if (!this.db) {
+        reject(new Error('ДБ не инициализирована'));
+        return;
+      }
+
+      const transaction = this.db.transaction(storeName, 'readonly');
+      transaction.onerror = transaction.onabort = () => reject(transaction.error);
+
+      const store = transaction.objectStore(storeName);
+      const countRequest = store.count();
+
+      countRequest.onsuccess = () => {
+        const getRequest = store.getAll();
+
+        getRequest.onsuccess = () => {
+          const start = (page - 1) * countUsers;
+          let skipped = 0;
+          const result: UsersArray = [];
+
+          const request = store.openCursor();
+          request.onsuccess = () => {
+            const cursor = request.result;
+            if (!cursor) {
+              resolve(result);
+              return;
+            }
+
+            if (skipped < start) {
+              skipped++;
+              cursor.continue();
+              return;
+            }
+            result.push(cursor.value);
+
+            if (result.length === countUsers) {
+              resolve(result);
+              return;
+            }
+
+            cursor.continue();
+          };
         };
       };
     });

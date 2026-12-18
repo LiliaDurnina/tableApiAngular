@@ -1,4 +1,11 @@
 <div class="wrapper">
     <app-search-panel />
+    @if (userState.loading()) {
+    <div id="loading">Загрузка...</div>
+    } @else if (userState.error()) {
+    <p>{{ userState.error() }}</p>
+    } @else {
     <app-search-label />
+    }
+
 </div>

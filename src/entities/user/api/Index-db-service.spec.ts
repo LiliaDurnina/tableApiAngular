@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { IndexDbService } from './IndexDbService';
+import { IndexDbService } from './Index-db-service';
 
 describe('Api', () => {
   let service: IndexDbService;
